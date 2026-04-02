@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.37111.16 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gusakov_TK", "Gusakov_TK.csproj", "{D3452CA3-E83C-4A1C-9980-A6E328F83791}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TkTests", "..\TkTests\TkTests.csproj", "{8E82A2B0-178B-43FF-B109-22463846D7ED}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{D3452CA3-E83C-4A1C-9980-A6E328F83791}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D3452CA3-E83C-4A1C-9980-A6E328F83791}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D3452CA3-E83C-4A1C-9980-A6E328F83791}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E82A2B0-178B-43FF-B109-22463846D7ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E82A2B0-178B-43FF-B109-22463846D7ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E82A2B0-178B-43FF-B109-22463846D7ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E82A2B0-178B-43FF-B109-22463846D7ED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
