@@ -1,17 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using TkTests;
 
 namespace Gusakov_TK
 {
@@ -20,24 +8,31 @@ namespace Gusakov_TK
     /// </summary>
     public partial class MainWindow : Window
     {
+        // Цена за один километр, объявлена как константа
         private const double PricePerKm = 8.0;
+
         public MainWindow()
         {
             InitializeComponent();
         }
+
+        // Обработчик события клика по кнопке "Рассчитать"
         private void btnCalculate_Click(object sender, RoutedEventArgs e)
         {
+            // Проверяем и парсим введенные значения: расстояние и количество человек
             if (double.TryParse(txtDistance.Text, out double distance) && int.TryParse(txtCount.Text, out int count))
             {
-                double multiplier = 1.0;
-                if (rbCoupe.IsChecked == true) multiplier = 1.1;
-                else if (rbSemiLux.IsChecked == true) multiplier = 1.2;
-                else if (rbLux.IsChecked == true) multiplier = 1.3;
-                double total = distance * count * PricePerKm * multiplier;
-                txtResult.Text = $"{total:F2} руб.";
+                // Определяем комфорт-класс на основе выбранной радио-кнопки
+                string comfort = rbCoupe.IsChecked == true ? "купе" :
+                                 rbSemiLux.IsChecked == true ? "полулюкс" :
+                                 rbLux.IsChecked == true ? "люкс" : "плацкарт";
+
+                // Вызываем расчет стоимости и выводим результат
+                txtResult.Text = Calculator.Calculate(distance, count, comfort);
             }
             else
             {
+                // Если ввод некорректный, показываем сообщение об ошибке
                 MessageBox.Show("Пожалуйста, введите числа в поля 'Расстояние' и 'Количество'.", "Ошибка ввода");
             }
         }
